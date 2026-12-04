@@ -41,7 +41,7 @@ app.get("/api/users/:id", function(req, res){
     if(index === -1){
         return res.status(404).json({"message": "User not found with id: " + id});
     }
-    return res.json(users[index]);
+    return res.status(200).json(users[index]);
 })
 
 app.post("/api/users", function(req, res){
@@ -57,6 +57,34 @@ app.post("/api/users", function(req, res){
     users.push(newUser);
     return res.status(201).json({"message":"new user is created","createdUser": newUser});
     })
+
+app.patch("/api/users/:id",function(req, res){
+    var id = Number(req.params.id);
+    var index = findIndex(id);
+    if(index === -1){
+        return res.status(404).json({"message": "User not found with id: " + id});
+    }
+    if(req.body.name){
+        users[index].name = req.body.name;
+    }
+    if(req.body.gender){
+        users[index].gender = req.body.gender;
+    }
+    if(req.body.image){
+        users[index].image = req.body.image;
+    }
+    return res.status(200).json({"message": "User updated successfully", "updatedUser": users[index]});
+})
+
+app.delete("/api/users/:id", function(req, res){
+    var id = Number(req.params.id);
+    var index = findIndex(id);
+    if(index === -1){
+        return res.status(404).json({"message": "User not found with id: " + id});
+    }
+    users.splice(index, 1);
+    return res.status(200).json({"message": "User deleted successfully"});
+})
 
 app.listen(port, function(){
     console.log("Server is running on : http://localhost:" +port)
