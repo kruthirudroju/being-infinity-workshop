@@ -2,6 +2,17 @@ h1{
     /*property: value*/
     color: red
 }
+
+body{
+    background-color: burlywood;
+    margin: 0;
+
+}
+
+div{
+    background-color: beige;
+}
+
 .card{
     border-style: solid;
     border-width: 2px;
@@ -11,6 +22,8 @@ h1{
     overflow: hidden;
     margin-left: auto;
     margin-right: auto;
+    margin-top: auto;
+    margin-bottom: auto;
 
 }
 
@@ -30,11 +43,25 @@ h1{
     cursor: pointer;
 }
 
-body{
-    background-color: burlywood;
-
+.navbar{
+    background-color: beige;
+    padding: 15px;
+    text-align: center;
+    border: 2px solid black;
+    margin-bottom: 20px;
+    margin-left: auto;
+    margin-right: auto;
 }
 
-div{
-    background-color: white;
+.navbar a{
+    color: black;
+    margin:  10px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.navbar a:hover{
+    text-decoration: underline;
+    background-color: burlywood;
+
 }
